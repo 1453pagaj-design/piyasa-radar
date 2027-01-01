@@ -1,9 +1,9 @@
 window.PIYASA_SNAPSHOT = {
   "scan": {
-    "updated_at": "2027-01-01 15:40",
+    "updated_at": "2027-01-01 14:45",
     "market": "all",
     "interval": "1d",
-    "count": 37,
+    "count": 25,
     "results": [
       {
         "symbol": "TUPRS.IS",
@@ -343,31 +343,6 @@ window.PIYASA_SNAPSHOT = {
         ]
       },
       {
-        "symbol": "AAVEUSDT",
-        "market": "kripto",
-        "currency": "USDT",
-        "date": "2027-01-01 00:00",
-        "price": 96.62,
-        "chg_1d": 2.0705683498838034,
-        "chg_7d": 1.014113957135388,
-        "rsi14": 53.20123218322648,
-        "ema20": 93.92372586967863,
-        "ema50": 99.32201322354976,
-        "ema200": 109.91503571499295,
-        "atr14": 6.260309915493976,
-        "vol_ratio": 0.21311834710784605,
-        "score": 53,
-        "signal": "NÖTR",
-        "stop_loss": 85.35144215211085,
-        "take_profit": 119.15711569577832,
-        "stop_pct": 11.662759105660479,
-        "reasons": [
-          "EMA200 altında (Zayıf ana trend)",
-          "Pozitif momentum bölgesi (RSI 53.2)",
-          "MACD histogram pozitif ve güçleniyor"
-        ]
-      },
-      {
         "symbol": "KCHOL.IS",
         "market": "bist",
         "currency": "TRY",
@@ -541,30 +516,6 @@ window.PIYASA_SNAPSHOT = {
         ]
       },
       {
-        "symbol": "ADAUSDT",
-        "market": "kripto",
-        "currency": "USDT",
-        "date": "2027-01-01 00:00",
-        "price": 0.1293,
-        "chg_1d": 3.6888532477947016,
-        "chg_7d": -1.07115531752105,
-        "rsi14": 48.87616598906895,
-        "ema20": 0.12803271403949024,
-        "ema50": 0.1409691014256933,
-        "ema200": 0.1851919954904307,
-        "atr14": 0.007904417400776069,
-        "vol_ratio": 0.5163678760770815,
-        "score": 45,
-        "signal": "NÖTR",
-        "stop_loss": 0.11507204867860307,
-        "take_profit": 0.15775590264279385,
-        "stop_pct": 11.003829328226548,
-        "reasons": [
-          "EMA200 altında (Zayıf ana trend)",
-          "MACD histogram pozitif ve güçleniyor"
-        ]
-      },
-      {
         "symbol": "FROTO.IS",
         "market": "bist",
         "currency": "TRY",
@@ -586,247 +537,6 @@ window.PIYASA_SNAPSHOT = {
         "reasons": [
           "EMA200 altında (Zayıf ana trend)",
           "MACD histogram pozitif ve güçleniyor"
-        ]
-      },
-      {
-        "symbol": "ETHUSDT",
-        "market": "kripto",
-        "currency": "USDT",
-        "date": "2027-01-01 00:00",
-        "price": 1616.74,
-        "chg_1d": 1.0702541853690326,
-        "chg_7d": 1.731026975327674,
-        "rsi14": 55.90472627118119,
-        "ema20": 1556.347981694027,
-        "ema50": 1660.6134136695355,
-        "ema200": 1976.11204644717,
-        "atr14": 81.46564325744103,
-        "vol_ratio": 0.23699609242629957,
-        "score": 43,
-        "signal": "NÖTR",
-        "stop_loss": 1470.1018421366061,
-        "take_profit": 1910.0163157267878,
-        "stop_pct": 9.069990095092214,
-        "reasons": [
-          "EMA200 altında (Zayıf ana trend)",
-          "Pozitif momentum bölgesi (RSI 55.9)"
-        ]
-      },
-      {
-        "symbol": "BTCUSDT",
-        "market": "kripto",
-        "currency": "USDT",
-        "date": "2027-01-01 00:00",
-        "price": 49443.49,
-        "chg_1d": 0.122592919216047,
-        "chg_7d": -0.9289856838062478,
-        "rsi14": 48.67060093617681,
-        "ema20": 48958.83875234156,
-        "ema50": 54153.50508112204,
-        "ema200": 66060.64204245218,
-        "atr14": 2392.2259882651133,
-        "vol_ratio": 0.30212551002940935,
-        "score": 35,
-        "signal": "ZAYIF",
-        "stop_loss": 45137.48322112279,
-        "take_profit": 58055.503557754404,
-        "stop_pct": 8.708945867043784,
-        "reasons": [
-          "EMA200 altında (Zayıf ana trend)"
-        ]
-      },
-      {
-        "symbol": "SOLUSDT",
-        "market": "kripto",
-        "currency": "USDT",
-        "date": "2027-01-01 00:00",
-        "price": 60.78,
-        "chg_1d": 1.621802374184917,
-        "chg_7d": -0.9775171065493669,
-        "rsi14": 48.45362432269724,
-        "ema20": 60.287390345311486,
-        "ema50": 66.60754309797241,
-        "ema200": 81.38400710210976,
-        "atr14": 3.2297125775774673,
-        "vol_ratio": 0.2509586049194514,
-        "score": 35,
-        "signal": "ZAYIF",
-        "stop_loss": 54.96651736036056,
-        "take_profit": 72.40696527927888,
-        "stop_pct": 9.56479539262823,
-        "reasons": [
-          "EMA200 altında (Zayıf ana trend)"
-        ]
-      },
-      {
-        "symbol": "AVAXUSDT",
-        "market": "kripto",
-        "currency": "USDT",
-        "date": "2027-01-01 00:00",
-        "price": 5.634,
-        "chg_1d": 2.194812261926364,
-        "chg_7d": -5.119568878410229,
-        "rsi14": 42.654288430927174,
-        "ema20": 5.777574930644837,
-        "ema50": 6.3398080677321715,
-        "ema200": 7.675506336757361,
-        "atr14": 0.30444472512627835,
-        "vol_ratio": 0.3090621450185701,
-        "score": 30,
-        "signal": "ZAYIF",
-        "stop_loss": 5.085999494772699,
-        "take_profit": 6.730001010454602,
-        "stop_pct": 9.726668534385889,
-        "reasons": [
-          "EMA200 altında (Zayıf ana trend)",
-          "EMA20 < EMA50 düşüş baskısı",
-          "MACD histogram pozitif ve güçleniyor"
-        ]
-      },
-      {
-        "symbol": "SUIUSDT",
-        "market": "kripto",
-        "currency": "USDT",
-        "date": "2027-01-01 00:00",
-        "price": 0.5606,
-        "chg_1d": 1.9643506729719955,
-        "chg_7d": -4.692281536892207,
-        "rsi14": 43.004439970149,
-        "ema20": 0.5729746406110818,
-        "ema50": 0.6359009513459101,
-        "ema200": 0.7880735792583949,
-        "atr14": 0.034085721480481085,
-        "vol_ratio": 0.4363648486448792,
-        "score": 30,
-        "signal": "ZAYIF",
-        "stop_loss": 0.499245701335134,
-        "take_profit": 0.6833085973297319,
-        "stop_pct": 10.944398620204417,
-        "reasons": [
-          "EMA200 altında (Zayıf ana trend)",
-          "EMA20 < EMA50 düşüş baskısı",
-          "MACD histogram pozitif ve güçleniyor"
-        ]
-      },
-      {
-        "symbol": "RENDERUSDT",
-        "market": "kripto",
-        "currency": "USDT",
-        "date": "2027-01-01 00:00",
-        "price": 1.005,
-        "chg_1d": 1.2084592145015005,
-        "chg_7d": -4.467680608365034,
-        "rsi14": 41.08780183888367,
-        "ema20": 1.0381973845767811,
-        "ema50": 1.1699990934003748,
-        "ema200": 1.4702327626299097,
-        "atr14": 0.06275044577931828,
-        "vol_ratio": 0.2977641988260971,
-        "score": 30,
-        "signal": "ZAYIF",
-        "stop_loss": 0.892049197597227,
-        "take_profit": 1.2309016048055457,
-        "stop_pct": 11.238885811221184,
-        "reasons": [
-          "EMA200 altında (Zayıf ana trend)",
-          "EMA20 < EMA50 düşüş baskısı",
-          "MACD histogram pozitif ve güçleniyor"
-        ]
-      },
-      {
-        "symbol": "BNBUSDT",
-        "market": "kripto",
-        "currency": "USDT",
-        "date": "2027-01-01 00:00",
-        "price": 463.3,
-        "chg_1d": -0.06471095772217673,
-        "chg_7d": -0.9831160504381206,
-        "rsi14": 45.67417425232481,
-        "ema20": 463.511576828782,
-        "ema50": 508.19169267296223,
-        "ema200": 604.3599384916291,
-        "atr14": 18.411953312146142,
-        "vol_ratio": 0.46045411709079737,
-        "score": 20,
-        "signal": "GÜÇLÜ SAT / UZAK DUR",
-        "stop_loss": 430.158484038137,
-        "take_profit": 529.5830319237261,
-        "stop_pct": 7.153359801826685,
-        "reasons": [
-          "EMA200 altında (Zayıf ana trend)",
-          "EMA20 < EMA50 düşüş baskısı"
-        ]
-      },
-      {
-        "symbol": "XRPUSDT",
-        "market": "kripto",
-        "currency": "USDT",
-        "date": "2027-01-01 00:00",
-        "price": 0.7479,
-        "chg_1d": 1.0948905109489047,
-        "chg_7d": -8.692467342204864,
-        "rsi14": 39.18297489506772,
-        "ema20": 0.7807496549869327,
-        "ema50": 0.8692601778398406,
-        "ema200": 1.119714902007272,
-        "atr14": 0.03818620701826895,
-        "vol_ratio": 0.2208147161823427,
-        "score": 20,
-        "signal": "GÜÇLÜ SAT / UZAK DUR",
-        "stop_loss": 0.6791648273671159,
-        "take_profit": 0.8853703452657682,
-        "stop_pct": 9.19042286841611,
-        "reasons": [
-          "EMA200 altında (Zayıf ana trend)",
-          "EMA20 < EMA50 düşüş baskısı"
-        ]
-      },
-      {
-        "symbol": "LINKUSDT",
-        "market": "kripto",
-        "currency": "USDT",
-        "date": "2027-01-01 00:00",
-        "price": 7.542,
-        "chg_1d": 1.8088552915766665,
-        "chg_7d": -5.179783756600452,
-        "rsi14": 44.69384284187763,
-        "ema20": 7.67789346892386,
-        "ema50": 8.353838739203443,
-        "ema200": 9.578187749669981,
-        "atr14": 0.42723178234515513,
-        "vol_ratio": 0.32374150672994284,
-        "score": 20,
-        "signal": "GÜÇLÜ SAT / UZAK DUR",
-        "stop_loss": 6.772982791778721,
-        "take_profit": 9.080034416442558,
-        "stop_pct": 10.196462585803225,
-        "reasons": [
-          "EMA200 altında (Zayıf ana trend)",
-          "EMA20 < EMA50 düşüş baskısı"
-        ]
-      },
-      {
-        "symbol": "DOGEUSDT",
-        "market": "kripto",
-        "currency": "USDT",
-        "date": "2027-01-01 00:00",
-        "price": 0.04656,
-        "chg_1d": 0.9102730819245705,
-        "chg_7d": -7.416981507257912,
-        "rsi14": 41.26946569703306,
-        "ema20": 0.048355241457755785,
-        "ema50": 0.05364905486929236,
-        "ema200": 0.07205790144832447,
-        "atr14": 0.002642789476611679,
-        "vol_ratio": 0.21573680859203093,
-        "score": 20,
-        "signal": "GÜÇLÜ SAT / UZAK DUR",
-        "stop_loss": 0.04180297894209897,
-        "take_profit": 0.05607404211580204,
-        "stop_pct": 10.216969626076084,
-        "reasons": [
-          "EMA200 altında (Zayıf ana trend)",
-          "EMA20 < EMA50 düşüş baskısı"
         ]
       },
       {
@@ -926,7 +636,56 @@ window.PIYASA_SNAPSHOT = {
         ]
       }
     ],
-    "errors": []
+    "errors": [
+      {
+        "symbol": "BTCUSDT",
+        "error": "451 Client Error:  for url: https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d&limit=320"
+      },
+      {
+        "symbol": "ETHUSDT",
+        "error": "451 Client Error:  for url: https://api.binance.com/api/v3/klines?symbol=ETHUSDT&interval=1d&limit=320"
+      },
+      {
+        "symbol": "SOLUSDT",
+        "error": "451 Client Error:  for url: https://api.binance.com/api/v3/klines?symbol=SOLUSDT&interval=1d&limit=320"
+      },
+      {
+        "symbol": "BNBUSDT",
+        "error": "451 Client Error:  for url: https://api.binance.com/api/v3/klines?symbol=BNBUSDT&interval=1d&limit=320"
+      },
+      {
+        "symbol": "XRPUSDT",
+        "error": "451 Client Error:  for url: https://api.binance.com/api/v3/klines?symbol=XRPUSDT&interval=1d&limit=320"
+      },
+      {
+        "symbol": "AVAXUSDT",
+        "error": "451 Client Error:  for url: https://api.binance.com/api/v3/klines?symbol=AVAXUSDT&interval=1d&limit=320"
+      },
+      {
+        "symbol": "LINKUSDT",
+        "error": "451 Client Error:  for url: https://api.binance.com/api/v3/klines?symbol=LINKUSDT&interval=1d&limit=320"
+      },
+      {
+        "symbol": "SUIUSDT",
+        "error": "451 Client Error:  for url: https://api.binance.com/api/v3/klines?symbol=SUIUSDT&interval=1d&limit=320"
+      },
+      {
+        "symbol": "ADAUSDT",
+        "error": "451 Client Error:  for url: https://api.binance.com/api/v3/klines?symbol=ADAUSDT&interval=1d&limit=320"
+      },
+      {
+        "symbol": "DOGEUSDT",
+        "error": "451 Client Error:  for url: https://api.binance.com/api/v3/klines?symbol=DOGEUSDT&interval=1d&limit=320"
+      },
+      {
+        "symbol": "AAVEUSDT",
+        "error": "451 Client Error:  for url: https://api.binance.com/api/v3/klines?symbol=AAVEUSDT&interval=1d&limit=320"
+      },
+      {
+        "symbol": "RENDERUSDT",
+        "error": "451 Client Error:  for url: https://api.binance.com/api/v3/klines?symbol=RENDERUSDT&interval=1d&limit=320"
+      }
+    ]
   },
   "backtests": [
     {

@@ -28,7 +28,17 @@ ACTIVE_POSITIONS = [
         "stop_try": 81150.0,
         "breakeven_trigger_try": 86500.0,
         "target_try": 88700.0,
-    }
+    },
+    {
+        "symbol_binance": "AAVEUSDT",
+        "usdt_try_symbol": "USDTTRY",
+        "pair_label": "AAVE/TRY",
+        "quantity": 0.02295400,
+        "entry_try": 4956.0,
+        "stop_try": 4720.0,
+        "breakeven_trigger_try": 5110.0,
+        "target_try": 5400.0,
+    },
 ]
 
 # Varsayılan İzleme Listeleri

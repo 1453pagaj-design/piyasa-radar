@@ -3,3 +3,4 @@ __pycache__/
 .env
 durum/sent_alerts.json
 durum/paper_portfolio.json
+durum/sentinel_log.txt

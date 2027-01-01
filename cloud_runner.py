@@ -15,7 +15,10 @@ from web_server import collect_market_scan, write_snapshot_js
 from ntfy_notify import send_ntfy
 
 ALERT_STATE_FILE = os.path.join(STATE_DIR, "cloud_alerts.json")
-BINANCE_TICKER = "https://api.binance.com/api/v3/ticker/price"
+BINANCE_TICKERS = [
+    "https://api.binance.com/api/v3/ticker/price",
+    "https://data-api.binance.vision/api/v3/ticker/price",
+]
 
 
 def _load_state() -> dict:
@@ -34,9 +37,16 @@ def _save_state(state: dict) -> None:
 
 
 def _get_binance_price(symbol: str) -> float:
-    r = requests.get(BINANCE_TICKER, params={"symbol": symbol}, timeout=10)
-    r.raise_for_status()
-    return float(r.json()["price"])
+    last_exc = None
+    for url in BINANCE_TICKERS:
+        try:
+            r = requests.get(url, params={"symbol": symbol}, timeout=10)
+            if r.status_code == 200:
+                return float(r.json()["price"])
+            last_exc = RuntimeError(f"HTTP {r.status_code} ({url})")
+        except Exception as exc:
+            last_exc = exc
+    raise last_exc or RuntimeError(f"Fiyat alınamadı: {symbol}")
 
 
 def check_active_positions(state: dict) -> list:

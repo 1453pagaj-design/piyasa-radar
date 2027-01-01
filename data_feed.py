@@ -8,7 +8,10 @@ from datetime import datetime, timezone
 import numpy as np
 import requests
 
-BINANCE_BASE = "https://api.binance.com"
+BINANCE_BASES = [
+    "https://api.binance.com",
+    "https://data-api.binance.vision",
+]
 YAHOO_BASE = "https://query1.finance.yahoo.com/v8/finance/chart"
 HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
 
@@ -34,8 +37,19 @@ def fetch_binance_klines(symbol: str, interval: str = "1d", limit: int = 500) ->
         if end_time is not None:
             params["endTime"] = end_time
 
-        resp = requests.get(f"{BINANCE_BASE}/api/v3/klines", params=params, timeout=15)
-        resp.raise_for_status()
+        resp = None
+        last_exc = None
+        for base_url in BINANCE_BASES:
+            try:
+                r = requests.get(f"{base_url}/api/v3/klines", params=params, timeout=15)
+                if r.status_code == 200:
+                    resp = r
+                    break
+                last_exc = RuntimeError(f"HTTP {r.status_code} ({base_url})")
+            except Exception as exc:
+                last_exc = exc
+        if resp is None:
+            raise last_exc or RuntimeError(f"Binance verisi alınamadı: {symbol}")
         rows = resp.json()
         if not rows:
             break

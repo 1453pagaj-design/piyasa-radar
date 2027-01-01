@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.env
+durum/sent_alerts.json
+durum/paper_portfolio.json

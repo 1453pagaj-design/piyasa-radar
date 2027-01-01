@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Mesut Tazım" />
+  <title>Piyasa Radar — Kripto, BIST & ABD Analiz Terminali</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* hallmark: v2.0.0 | scope: app | theme: editorial-ledger | genre: editorial | signature: live-scanner-risk-ledger */
+    /* critique: warm paper financial ledger with real Binance/BIST data, zero neon gradients, tabular figures, direct risk calculator */
+
+    :root {
+      --bg: #F5F2EB;
+      --surface: #FFFDF9;
+      --surface-alt: #EFECE3;
+      --ink: #191C20;
+      --ink-muted: #5A606B;
+      --border: #DDD7C9;
+      --border-strong: #BFB7A4;
+      --accent: #1B4965;
+      --accent-hover: #13364B;
+      --accent-soft: #E5EFF5;
+      --pos: #1B6B50;
+      --pos-soft: #E3F2EC;
+      --neg: #A9382E;
+      --neg-soft: #F9E7E5;
+      --warn: #8F6018;
+      --warn-soft: #F7EFE0;
+      --focus: #1B4965;
+      --white: #FFFFFF;
+
+      --font-serif: "Newsreader", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", Consolas, monospace;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --max-w: 1320px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .topbar {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 600;
+      margin: 0;
+      line-height: 1.15;
+      overflow-wrap: break-word;
+    }
+
+    .brand-sub {
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+      margin: 2px 0 0;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease, transform 100ms ease;
+    }
+
+    .btn:hover {
+      background-color: var(--surface-alt);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    /* Main Workspace */
+    main {
+      padding: 28px 0 56px;
+    }
+
+    .hero-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .hero-copy {
+      max-width: 680px;
+      min-width: 0;
+    }
+
+    .hero-copy h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 600;
+      margin: 0 0 6px;
+      line-height: 1.15;
+      overflow-wrap: break-word;
+    }
+
+    .hero-copy p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.98rem;
+    }
+
+    .status-note {
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+      text-align: right;
+    }
+
+    /* Summary Strip */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .stat-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      margin: 0 0 6px;
+    }
+
+    .stat-value {
+      font-family: var(--font-mono);
+      font-size: 1.5rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .stat-hint {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin: 4px 0 0;
+    }
+
+    /* Primary Layout: Scanner + Risk Sidebar */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+      margin-bottom: 36px;
+    }
+
+    .panel {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      min-width: 0;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tab {
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 120ms ease, border-color 120ms ease;
+    }
+
+    .tab[aria-pressed="true"] {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--white);
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .input, .select {
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      padding: 8px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background-color: var(--white);
+      color: var(--ink);
+    }
+
+    .input-search {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-top: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th {
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 11px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      cursor: pointer;
+      transition: background-color 100ms ease;
+    }
+
+    tbody tr:hover {
+      background-color: var(--surface-alt);
+    }
+
+    tbody tr.selected-row {
+      background-color: var(--accent-soft);
+    }
+
+    .num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .sym-cell {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .market-tag {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-left: 6px;
+      font-weight: 400;
+    }
+
+    .pos { color: var(--pos); }
+    .neg { color: var(--neg); }
+    .warn { color: var(--warn); }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .badge-pos { background-color: var(--pos-soft); color: var(--pos); }
+    .badge-neg { background-color: var(--neg-soft); color: var(--neg); }
+    .badge-warn { background-color: var(--warn-soft); color: var(--warn); }
+
+    .score-cell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .score-bar {
+      width: 56px;
+      height: 6px;
+      background-color: var(--surface-alt);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .score-fill {
+      height: 100%;
+      background-color: var(--accent);
+    }
+
+    .detail-box {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .detail-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .detail-reasons {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Risk Calculator Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .field input {
+      width: 100%;
+      font-family: var(--font-mono);
+    }
+
+    .calc-results {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .calc-item dt {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .calc-item dd {
+      margin: 2px 0 0;
+      font-family: var(--font-mono);
+      font-size: 1.08rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Backtest Section */
+    .bt-controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .bt-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .bt-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      background-color: var(--bg);
+      min-width: 0;
+    }
+
+    .bt-item h3 {
+      margin: 0 0 8px;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .bt-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 12px;
+      font-size: 0.86rem;
+      margin-bottom: 12px;
+    }
+
+    .bt-metrics span {
+      color: var(--ink-muted);
+    }
+
+    .bt-metrics strong {
+      font-family: var(--font-mono);
+      font-weight: 500;
+      display: block;
+    }
+
+    .bt-chart {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background-color: var(--white);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0 36px;
+      color: var(--ink-muted);
+      font-size: 0.86rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1024px) {
+      .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .workspace-grid { grid-template-columns: 1fr; }
+      .bt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .summary-grid { grid-template-columns: 1fr; }
+      .bt-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .status-note { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <p class="brand-title">Piyasa Radar</p>
+        <p class="brand-sub">Kripto, BIST ve ABD hisse tarama, backtest ve risk terminali</p>
+      </div>
+      <div class="actions">
+        <button id="btn-refresh" class="btn btn-primary" type="button">Canlı veriyi yenile</button>
+        <button id="btn-telegram" class="btn" type="button">Telegram'a rapor gönder</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-strip">
+      <div class="hero-copy">
+        <h1>Disiplinli tarama, ölçülü risk, kanıtlı strateji</h1>
+        <p>Binance ve Yahoo Finance verileriyle anlık trend puanlaması, ATR tabanlı stop-loss hesabı ve komisyon dahil geçmiş performans testi.</p>
+      </div>
+      <div class="status-note">
+        <div id="mode-status">Veri kaynağı: Yerel anlık görüntü</div>
+        <div id="updated-time">Son güncelleme: yükleniyor...</div>
+      </div>
+    </section>
+
+    <section class="summary-grid" aria-label="Piyasa özeti">
+      <div class="stat-box">
+        <p class="stat-label">Taranan varlık</p>
+        <p class="stat-value" id="stat-total">-</p>
+        <p class="stat-hint" id="stat-breakdown">Kripto, BIST ve ABD</p>
+      </div>
+      <div class="stat-box">
+        <p class="stat-label">Güçlü al sinyali (78+)</p>
+        <p class="stat-value pos" id="stat-strong">-</p>
+        <p class="stat-hint">EMA200 üstü + momentum</p>
+      </div>
+      <div class="stat-box">
+        <p class="stat-label">İzleme listesi (65–77)</p>
+        <p class="stat-value warn" id="stat-watch">-</p>
+        <p class="stat-hint">Kırılım veya geri çekilme adayı</p>
+      </div>
+      <div class="stat-box">
+        <p class="stat-label">En yüksek skor</p>
+        <p class="stat-value" id="stat-top">-</p>
+        <p class="stat-hint" id="stat-top-sub">-</p>
+      </div>
+    </section>
+
+    <section class="workspace-grid">
+      <!-- Tarama Tablosu -->
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Canlı piyasa taraması</h2>
+          <div class="tabs" role="group" aria-label="Piyasa filtresi">
+            <button class="tab" type="button" data-market="all" aria-pressed="true">Tümü</button>
+            <button class="tab" type="button" data-market="bist" aria-pressed="false">BIST</button>
+            <button class="tab" type="button" data-market="kripto" aria-pressed="false">Kripto</button>
+            <button class="tab" type="button" data-market="abd" aria-pressed="false">ABD</button>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <input id="search-input" class="input input-search" type="search" placeholder="Sembol ara (ör. BTC, THYAO, NVDA)..." aria-label="Sembol ara" />
+          <select id="signal-filter" class="select" aria-label="Sinyal filtresi">
+            <option value="all">Tüm sinyaller</option>
+            <option value="strong">Sadece Güçlü Al (78+)</option>
+            <option value="watch">Al ve İzle (65+)</option>
+            <option value="weak">Zayıf / Uzak Dur</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Sembol</th>
+                <th class="num">Fiyat</th>
+                <th class="num">1G %</th>
+                <th class="num">7G %</th>
+                <th class="num">RSI</th>
+                <th class="num">Skor</th>
+                <th>Sinyal</th>
+                <th class="num">ATR Stop</th>
+                <th class="num">Hedef</th>
+              </tr>
+            </thead>
+            <tbody id="scan-tbody">
+              <tr><td colspan="9">Veriler yükleniyor...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="asset-detail" class="detail-box" hidden>
+          <div class="detail-head">
+            <strong id="detail-title">-</strong>
+            <button id="btn-load-risk" class="btn" type="button">Risk hesaplayıcıya aktar</button>
+          </div>
+          <ul id="detail-reasons" class="detail-reasons"></ul>
+        </div>
+      </div>
+
+      <!-- Risk Hesaplayıcı -->
+      <aside class="panel" aria-label="Pozisyon büyüklüğü hesaplayıcı">
+        <div class="panel-head">
+          <h2 class="panel-title">Pozisyon & risk hesaplayıcı</h2>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="r-capital">Toplam kasa</label>
+            <input id="r-capital" class="input" type="number" step="100" value="50000" />
+          </div>
+          <div class="field">
+            <label for="r-risk">İşlem başı risk (%)</label>
+            <input id="r-risk" class="input" type="number" step="0.1" value="1.5" />
+          </div>
+          <div class="field">
+            <label for="r-entry">Giriş fiyatı</label>
+            <input id="r-entry" class="input" type="number" step="any" value="374.50" />
+          </div>
+          <div class="field">
+            <label for="r-stop">Stop-loss fiyatı</label>
+            <input id="r-stop" class="input" type="number" step="any" value="354.12" />
+          </div>
+          <div class="field field-full">
+            <label for="r-target">Hedef (Take-Profit) fiyatı</label>
+            <input id="r-target" class="input" type="number" step="any" value="415.26" />
+          </div>
+        </div>
+
+        <dl class="calc-results">
+          <div class="calc-item">
+            <dt>Alınacak adet / lot</dt>
+            <dd id="c-qty">-</dd>
+          </div>
+          <div class="calc-item">
+            <dt>Pozisyon tutarı</dt>
+            <dd id="c-value">-</dd>
+          </div>
+          <div class="calc-item">
+            <dt>Stop olursa kayıp</dt>
+            <dd id="c-loss" class="neg">-</dd>
+          </div>
+          <div class="calc-item">
+            <dt>Hedef gelirse kâr</dt>
+            <dd id="c-profit" class="pos">-</dd>
+          </div>
+          <div class="calc-item">
+            <dt>Risk / Ödül (R:R)</dt>
+            <dd id="c-rr">-</dd>
+          </div>
+          <div class="calc-item">
+            <dt>Kasa kullanımı</dt>
+            <dd id="c-usage">-</dd>
+          </div>
+        </dl>
+      </aside>
+    </section>
+
+    <!-- Backtest Paneli -->
+    <section class="panel" aria-label="Geçmiş strateji testi">
+      <div class="panel-head">
+        <h2 class="panel-title">Gerçekçi backtest laboratuvarı</h2>
+        <div class="bt-controls">
+          <input id="bt-symbol" class="input" type="text" value="BTCUSDT" placeholder="Sembol (BTCUSDT, THYAO.IS, NVDA)" aria-label="Backtest sembolü" />
+          <select id="bt-days" class="select" aria-label="Test süresi">
+            <option value="365">1 yıl (365 gün)</option>
+            <option value="730" selected>2 yıl (730 gün)</option>
+            <option value="1095">3 yıl (1095 gün)</option>
+          </select>
+          <button id="btn-run-bt" class="btn btn-primary" type="button">Backtest çalıştır</button>
+        </div>
+      </div>
+      <p id="bt-note" style="margin:0;color:var(--ink-muted);font-size:0.88rem;">
+        Spot işlem komisyonu (%0.10 kripto / %0.20 hisse), %0.05 kayma ve ATR trailing stop dahildir.
+      </p>
+      <div id="bt-grid" class="bt-grid"></div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span>Mesut Tazım — Piyasa Radar Analiz Sistemi</span>
+    <span>Veriler bilgilendirme ve sistem testi amaçlıdır; yatırım tavsiyesi değildir.</span>
+  </footer>
+
+  <script src="snapshot_data.js"></script>
+  <script>
+    (function () {
+      let allRows = [];
+      let activeMarket = "all";
+      let selectedAsset = null;
+      let serverOnline = false;
+
+      const fmtPrice = (v) => {
+        if (v == null || isNaN(v)) return "-";
+        if (v >= 1000) return v.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        if (v >= 10) return v.toFixed(2);
+        if (v >= 1) return v.toFixed(3);
+        return v.toFixed(5);
+      };
+
+      const badgeClass = (score) => {
+        if (score >= 78) return "badge badge-pos";
+        if (score >= 65) return "badge badge-warn";
+        if (score <= 38) return "badge badge-neg";
+        return "badge";
+      };
+
+      function updateSummary(rows) {
+        const strong = rows.filter((r) => r.score >= 78).length;
+        const watch = rows.filter((r) => r.score >= 65 && r.score < 78).length;
+        const cK = rows.filter((r) => r.market === "kripto").length;
+        const cB = rows.filter((r) => r.market === "bist").length;
+        const cA = rows.filter((r) => r.market === "abd").length;
+
+        document.getElementById("stat-total").textContent = rows.length;
+        document.getElementById("stat-breakdown").textContent = `Kripto ${cK}, BIST ${cB}, ABD ${cA}`;
+        document.getElementById("stat-strong").textContent = strong;
+        document.getElementById("stat-watch").textContent = watch;
+
+        if (rows.length > 0) {
+          const top = rows[0];
+          document.getElementById("stat-top").textContent = `${top.symbol} (${top.score})`;
+          document.getElementById("stat-top-sub").textContent = `${fmtPrice(top.price)} ${top.currency} — ${top.signal}`;
+        }
+      }
+
+      function renderTable() {
+        const q = document.getElementById("search-input").value.trim().toUpperCase();
+        const sigFilter = document.getElementById("signal-filter").value;
+
+        const filtered = allRows.filter((r) => {
+          if (activeMarket !== "all" && r.market !== activeMarket) return false;
+          if (q && !r.symbol.toUpperCase().includes(q)) return false;
+          if (sigFilter === "strong" && r.score < 78) return false;
+          if (sigFilter === "watch" && r.score < 65) return false;
+          if (sigFilter === "weak" && r.score > 38) return false;
+          return true;
+        });
+
+        const tbody = document.getElementById("scan-tbody");
+        if (!filtered.length) {
+          tbody.innerHTML = '<tr><td colspan="9">Seçili filtrede varlık bulunamadı.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = filtered
+          .map((r) => {
+            const c1 = r.chg_1d >= 0 ? "pos" : "neg";
+            const c7 = r.chg_7d >= 0 ? "pos" : "neg";
+            const sel = selectedAsset && selectedAsset.symbol === r.symbol ? "selected-row" : "";
+            return `
+              <tr class="${sel}" data-sym="${r.symbol}" tabindex="0">
+                <td class="sym-cell">${r.symbol}<span class="market-tag">${r.market}</span></td>
+                <td class="num">${fmtPrice(r.price)}</td>
+                <td class="num ${c1}">${r.chg_1d >= 0 ? "+" : ""}${r.chg_1d.toFixed(2)}%</td>
+                <td class="num ${c7}">${r.chg_7d >= 0 ? "+" : ""}${r.chg_7d.toFixed(2)}%</td>
+                <td class="num">${r.rsi14.toFixed(1)}</td>
+                <td class="num">
+                  <div class="score-cell">
+                    <div class="score-bar"><div class="score-fill" style="width:${r.score}%"></div></div>
+                    <span>${r.score}</span>
+                  </div>
+                </td>
+                <td><span class="${badgeClass(r.score)}">${r.signal}</span></td>
+                <td class="num">${fmtPrice(r.stop_loss)}</td>
+                <td class="num">${fmtPrice(r.take_profit)}</td>
+              </tr>
+            `;
+          })
+          .join("");
+
+        tbody.querySelectorAll("tr[data-sym]").forEach((tr) => {
+          const selectRow = () => {
+            const sym = tr.getAttribute("data-sym");
+            selectedAsset = allRows.find((x) => x.symbol === sym) || null;
+            showDetail(selectedAsset);
+            renderTable();
+          };
+          tr.addEventListener("click", selectRow);
+          tr.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              selectRow();
+            }
+          });
+        });
+      }
+
+      function showDetail(asset) {
+        const box = document.getElementById("asset-detail");
+        if (!asset) {
+          box.hidden = true;
+          return;
+        }
+        box.hidden = false;
+        document.getElementById("detail-title").textContent =
+          `${asset.symbol} — Skor ${asset.score}/100 (${asset.signal}) | Fiyat: ${fmtPrice(asset.price)} ${asset.currency}`;
+        document.getElementById("detail-reasons").innerHTML = (asset.reasons || [])
+          .map((txt) => `<li>${txt}</li>`)
+          .join("");
+      }
+
+      function renderBacktests(items) {
+        const grid = document.getElementById("bt-grid");
+        if (!items || !items.length) {
+          grid.innerHTML = "<p>Henüz backtest verisi yok.</p>";
+          return;
+        }
+        grid.innerHTML = items
+          .map((b) => {
+            const retCls = b.total_return_pct >= 0 ? "pos" : "neg";
+            const pf = b.profit_factor >= 999 ? "INF" : Number(b.profit_factor).toFixed(2);
+            const imgHtml = b.chart_url
+              ? `<img class="bt-chart" src="${b.chart_url}?t=${Date.now()}" alt="${b.symbol} ${b.strategy} performans grafiği" loading="lazy" />`
+              : "";
+            return `
+              <article class="bt-item">
+                <h3>${b.symbol} — ${b.strategy.toUpperCase()}</h3>
+                <div class="bt-metrics">
+                  <div><span>Strateji getirisi</span><strong class="${retCls}">${b.total_return_pct >= 0 ? "+" : ""}${b.total_return_pct.toFixed(2)}%</strong></div>
+                  <div><span>Al ve tut (B&H)</span><strong>${b.buy_hold_return_pct >= 0 ? "+" : ""}${b.buy_hold_return_pct.toFixed(2)}%</strong></div>
+                  <div><span>Max düşüş (DD)</span><strong class="neg">${b.max_drawdown_pct.toFixed(2)}%</strong></div>
+                  <div><span>Kazanma / PF</span><strong>%${b.win_rate_pct.toFixed(1)} / ${pf}</strong></div>
+                  <div><span>İşlem sayısı</span><strong>${b.num_trades}</strong></div>
+                  <div><span>Sharpe</span><strong>${b.sharpe.toFixed(2)}</strong></div>
+                </div>
+                ${imgHtml}
+              </article>
+            `;
+          })
+          .join("");
+      }
+
+      function recalcRisk() {
+        const capital = parseFloat(document.getElementById("r-capital").value) || 0;
+        const riskPct = parseFloat(document.getElementById("r-risk").value) || 0;
+        const entry = parseFloat(document.getElementById("r-entry").value) || 0;
+        const stop = parseFloat(document.getElementById("r-stop").value) || 0;
+        const target = parseFloat(document.getElementById("r-target").value) || 0;
+
+        if (capital <= 0 || entry <= 0 || stop <= 0 || stop >= entry) {
+          ["c-qty", "c-value", "c-loss", "c-profit", "c-rr", "c-usage"].forEach((id) => {
+            document.getElementById(id).textContent = "Geçersiz değer";
+          });
+          return;
+        }
+
+        const riskAmt = capital * (riskPct / 100);
+        const stopDist = entry - stop;
+        const rawQty = riskAmt / stopDist;
+        const maxQty = capital / entry;
+        const qty = Math.min(rawQty, maxQty);
+        const posVal = qty * entry;
+        const actualLoss = qty * stopDist;
+        const rewardUnit = Math.max(target - entry, 0);
+        const profit = qty * rewardUnit;
+        const rr = rewardUnit / stopDist;
+        const usage = (posVal / capital) * 100;
+
+        document.getElementById("c-qty").textContent = qty >= 10 ? qty.toFixed(2) : qty.toFixed(5);
+        document.getElementById("c-value").textContent = posVal.toLocaleString("tr-TR", { maximumFractionDigits: 2 });
+        document.getElementById("c-loss").textContent = `-${actualLoss.toLocaleString("tr-TR", { maximumFractionDigits: 2 })}`;
+        document.getElementById("c-profit").textContent = `+${profit.toLocaleString("tr-TR", { maximumFractionDigits: 2 })}`;
+        document.getElementById("c-rr").textContent = `1 : ${rr.toFixed(2)}`;
+        document.getElementById("c-usage").textContent = `%${usage.toFixed(1)}`;
+      }
+
+      async function checkServer() {
+        try {
+          const r = await fetch("/api/health", { cache: "no-store" });
+          if (r.ok) {
+            serverOnline = true;
+            document.getElementById("mode-status").textContent = "Veri kaynağı: Canlı yerel sunucu (127.0.0.1:8787)";
+          }
+        } catch (_) {
+          serverOnline = false;
+        }
+      }
+
+      async function refreshLive() {
+        const btn = document.getElementById("btn-refresh");
+        if (!serverOnline) {
+          alert("Canlı yenileme için terminalde sunucuyu başlatın:\npython C:\\Users\\mesut\\piyasa_radar\\web_server.py");
+          return;
+        }
+        btn.disabled = true;
+        btn.textContent = "Taranıyor...";
+        try {
+          const resp = await fetch(`/api/scan?market=${activeMarket}&interval=1d`);
+          const data = await resp.json();
+          if (data.results) {
+            if (activeMarket === "all") {
+              allRows = data.results;
+            } else {
+              const others = allRows.filter((r) => r.market !== activeMarket);
+              allRows = [...others, ...data.results].sort((a, b) => b.score - a.score);
+            }
+            document.getElementById("updated-time").textContent = `Son güncelleme: ${data.updated_at}`;
+            updateSummary(allRows);
+            renderTable();
+          }
+        } catch (err) {
+          alert("Canlı tarama hatası: " + err.message);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Canlı veriyi yenile";
+        }
+      }
+
+      async function runLiveBacktest() {
+        const btn = document.getElementById("btn-run-bt");
+        if (!serverOnline) {
+          alert("Özel sembolde canlı backtest için sunucuyu başlatın:\npython C:\\Users\\mesut\\piyasa_radar\\web_server.py");
+          return;
+        }
+        const sym = document.getElementById("bt-symbol").value.trim().toUpperCase();
+        const days = document.getElementById("bt-days").value;
+        if (!sym) return;
+
+        btn.disabled = true;
+        btn.textContent = "Hesaplanıyor...";
+        try {
+          const resp = await fetch(`/api/backtest?symbol=${encodeURIComponent(sym)}&strategy=all&days=${days}`);
+          const data = await resp.json();
+          if (data.error) throw new Error(data.error);
+          renderBacktests(data.results);
+          document.getElementById("bt-note").textContent =
+            `${data.symbol} için ${data.days} günlük 3 strateji testi tamamlandı (komisyon + kayma dahil).`;
+        } catch (err) {
+          alert("Backtest hatası: " + err.message);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Backtest çalıştır";
+        }
+      }
+
+      async function sendTelegramReport() {
+        const btn = document.getElementById("btn-telegram");
+        if (!serverOnline) {
+          alert("Telegram raporu göndermek için yerel sunucuyu başlatın:\npython C:\\Users\\mesut\\piyasa_radar\\web_server.py");
+          return;
+        }
+        btn.disabled = true;
+        btn.textContent = "Gönderiliyor...";
+        try {
+          const m = activeMarket === "all" ? "bist" : activeMarket;
+          const resp = await fetch(`/api/telegram?market=${m}`);
+          const data = await resp.json();
+          alert(data.sent ? `Telegram'a ${data.count} varlık raporu gönderildi.` : "Gönderim başarısız.");
+        } catch (err) {
+          alert("Telegram hatası: " + err.message);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Telegram'a rapor gönder";
+        }
+      }
+
+      // Event bindings
+      document.querySelectorAll(".tab[data-market]").forEach((t) => {
+        t.addEventListener("click", () => {
+          activeMarket = t.getAttribute("data-market");
+          document.querySelectorAll(".tab[data-market]").forEach((x) => {
+            x.setAttribute("aria-pressed", x === t ? "true" : "false");
+          });
+          renderTable();
+        });
+      });
+
+      document.getElementById("search-input").addEventListener("input", renderTable);
+      document.getElementById("signal-filter").addEventListener("change", renderTable);
+      document.getElementById("btn-refresh").addEventListener("click", refreshLive);
+      document.getElementById("btn-run-bt").addEventListener("click", runLiveBacktest);
+      document.getElementById("btn-telegram").addEventListener("click", sendTelegramReport);
+
+      document.getElementById("btn-load-risk").addEventListener("click", () => {
+        if (!selectedAsset) return;
+        document.getElementById("r-entry").value = Number(selectedAsset.price.toFixed(4));
+        document.getElementById("r-stop").value = Number(selectedAsset.stop_loss.toFixed(4));
+        document.getElementById("r-target").value = Number(selectedAsset.take_profit.toFixed(4));
+        recalcRisk();
+      });
+
+      ["r-capital", "r-risk", "r-entry", "r-stop", "r-target"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", recalcRisk);
+      });
+
+      // Init from embedded snapshot
+      if (window.PIYASA_SNAPSHOT && window.PIYASA_SNAPSHOT.scan) {
+        allRows = window.PIYASA_SNAPSHOT.scan.results || [];
+        document.getElementById("updated-time").textContent =
+          `Son güncelleme: ${window.PIYASA_SNAPSHOT.scan.updated_at || "-"}`;
+        updateSummary(allRows);
+        renderTable();
+        if (allRows.length > 0) {
+          selectedAsset = allRows[0];
+          showDetail(selectedAsset);
+        }
+        renderBacktests(window.PIYASA_SNAPSHOT.backtests || []);
+      }
+
+      recalcRisk();
+      checkServer();
+    })();
+  </script>
+</body>
+</html>

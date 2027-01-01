@@ -20,16 +20,6 @@ NTFY_TOPIC = os.environ.get("PIYASA_NTFY_TOPIC", "mesut-piyasa-radar-7419")
 # Aktif Gerçek Pozisyon Takibi (Binance TR)
 ACTIVE_POSITIONS = [
     {
-        "symbol_binance": "ETHUSDT",
-        "usdt_try_symbol": "USDTTRY",
-        "pair_label": "ETH/TRY",
-        "quantity": 0.00459080,
-        "entry_try": 83750.0,
-        "stop_try": 81150.0,
-        "breakeven_trigger_try": 86500.0,
-        "target_try": 88700.0,
-    },
-    {
         "symbol_binance": "AAVEUSDT",
         "usdt_try_symbol": "USDTTRY",
         "pair_label": "AAVE/TRY",

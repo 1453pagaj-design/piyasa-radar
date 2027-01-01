@@ -574,7 +574,7 @@
       </div>
       <div class="actions">
         <button id="btn-refresh" class="btn btn-primary" type="button">Canlı veriyi yenile</button>
-        <button id="btn-telegram" class="btn" type="button">Telegram'a rapor gönder</button>
+        <button id="btn-ntfy-top" class="btn" type="button">Telefona bildirim gönder</button>
       </div>
     </div>
   </header>
@@ -722,6 +722,22 @@
             <dd id="c-usage">-</dd>
           </div>
         </dl>
+
+        <div class="detail-box">
+          <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:1.1rem;font-weight:600;">Telefon bildirim kanalı (ntfy)</h3>
+          <p style="margin:0 0 10px;font-size:0.86rem;color:var(--ink-muted);">
+            Telefonuna ücretsiz <strong>ntfy</strong> uygulamasını indirip aşağıdaki kanala abone ol; 7/24 bulut sunucu hedef, stop ve yeni sinyalleri anında gönderir.
+          </p>
+          <div class="field" style="margin-bottom:10px;">
+            <label for="ntfy-topic">Kanal adı</label>
+            <input id="ntfy-topic" class="input" type="text" value="mesut-piyasa-radar-7419" />
+          </div>
+          <div class="actions">
+            <button id="btn-ntfy-copy" class="btn" type="button">Kanalı kopyala</button>
+            <button id="btn-ntfy-test" class="btn btn-primary" type="button">Test bildirimi gönder</button>
+          </div>
+          <p id="ntfy-status" style="margin:8px 0 0;font-size:0.84rem;color:var(--ink-muted);"></p>
+        </div>
       </aside>
     </section>
 
@@ -1003,24 +1019,51 @@
         }
       }
 
-      async function sendTelegramReport() {
-        const btn = document.getElementById("btn-telegram");
-        if (!serverOnline) {
-          alert("Telegram raporu göndermek için yerel sunucuyu başlatın:\npython C:\\Users\\mesut\\piyasa_radar\\web_server.py");
+      async function sendPhoneNotification(isTest) {
+        const topicInput = document.getElementById("ntfy-topic");
+        const statusEl = document.getElementById("ntfy-status");
+        const topic = (topicInput.value || "").trim();
+        if (!topic) {
+          statusEl.textContent = "Lütfen geçerli bir kanal adı girin.";
           return;
         }
+        try {
+          localStorage.setItem("piyasa_ntfy_topic", topic);
+        } catch (_) {}
+
+        const btn = isTest ? document.getElementById("btn-ntfy-test") : document.getElementById("btn-ntfy-top");
+        const oldText = btn.textContent;
         btn.disabled = true;
         btn.textContent = "Gönderiliyor...";
+
+        let title = "Piyasa Radar Test Bildirimi";
+        let body = "Telefon bildirim bağlantısı aktif. ETH/TRY (Stop: 81.150 TRY | Hedef: 88.700 TRY) ve 7/24 bulut tarama devrede.";
+
+        if (!isTest && allRows.length > 0) {
+          const topList = allRows.filter((r) => activeMarket === "all" || r.market === activeMarket).slice(0, 4);
+          title = `Piyasa Radar Özeti (${activeMarket.toUpperCase()})`;
+          body = topList
+            .map((r) => `${r.symbol}: ${fmtPrice(r.price)} ${r.currency} | Skor ${r.score}/100 (${r.signal})`)
+            .join("\n");
+        }
+
         try {
-          const m = activeMarket === "all" ? "bist" : activeMarket;
-          const resp = await fetch(`/api/telegram?market=${m}`);
-          const data = await resp.json();
-          alert(data.sent ? `Telegram'a ${data.count} varlık raporu gönderildi.` : "Gönderim başarısız.");
+          const resp = await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, {
+            method: "POST",
+            headers: {
+              "Title": title,
+              "Priority": isTest ? "high" : "default",
+              "Tags": "chart_with_upwards_trend",
+            },
+            body: body,
+          });
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          statusEl.textContent = `Bildirim "${topic}" kanalına gönderildi.`;
         } catch (err) {
-          alert("Telegram hatası: " + err.message);
+          statusEl.textContent = "Gönderim hatası: " + err.message;
         } finally {
           btn.disabled = false;
-          btn.textContent = "Telegram'a rapor gönder";
+          btn.textContent = oldText;
         }
       }
 
@@ -1039,7 +1082,23 @@
       document.getElementById("signal-filter").addEventListener("change", renderTable);
       document.getElementById("btn-refresh").addEventListener("click", refreshLive);
       document.getElementById("btn-run-bt").addEventListener("click", runLiveBacktest);
-      document.getElementById("btn-telegram").addEventListener("click", sendTelegramReport);
+      document.getElementById("btn-ntfy-top").addEventListener("click", () => sendPhoneNotification(false));
+      document.getElementById("btn-ntfy-test").addEventListener("click", () => sendPhoneNotification(true));
+      document.getElementById("btn-ntfy-copy").addEventListener("click", async () => {
+        const val = document.getElementById("ntfy-topic").value.trim();
+        const statusEl = document.getElementById("ntfy-status");
+        try {
+          await navigator.clipboard.writeText(val);
+          statusEl.textContent = `Kanal adı kopyalandı: ${val}`;
+        } catch (_) {
+          statusEl.textContent = `Kanal adı: ${val}`;
+        }
+      });
+
+      try {
+        const savedTopic = localStorage.getItem("piyasa_ntfy_topic");
+        if (savedTopic) document.getElementById("ntfy-topic").value = savedTopic;
+      } catch (_) {}
 
       document.getElementById("btn-load-risk").addEventListener("click", () => {
         if (!selectedAsset) return;

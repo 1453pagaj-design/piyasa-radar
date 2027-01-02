@@ -18,18 +18,8 @@ TELEGRAM_CHAT_ID = os.environ.get("PIYASA_TELEGRAM_CHAT_ID", "")
 NTFY_TOPIC = os.environ.get("PIYASA_NTFY_TOPIC", "mesut-piyasa-radar-7419")
 
 # Aktif Gerçek Pozisyon Takibi (Binance TR)
-ACTIVE_POSITIONS = [
-    {
-        "symbol_binance": "AAVEUSDT",
-        "usdt_try_symbol": "USDTTRY",
-        "pair_label": "AAVE/TRY",
-        "quantity": 0.02295400,
-        "entry_try": 4956.0,
-        "stop_try": 4720.0,
-        "breakeven_trigger_try": 5110.0,
-        "target_try": 5400.0,
-    },
-]
+# AAVE/TRY (4,720 TRY) stop-loss gerçekleşti, tam nakit modunda.
+ACTIVE_POSITIONS = []
 
 # Varsayılan İzleme Listeleri
 WATCHLISTS = {
